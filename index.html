@@ -173,17 +173,59 @@ figure{margin:0}
 .inspired{padding:48px 26px;border-radius:var(--r-md) 90px var(--r-md) var(--r-md)}
 .footer{margin-top:56px;padding-top:52px}.footer-brand{grid-column:span 2}.footer-bottom{flex-direction:column}
 }
+/* animated three-line menu button */
+.menu-toggle span{position:absolute;left:13px;width:22px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,opacity .2s}
+.menu-toggle span:nth-child(1){top:16px}.menu-toggle span:nth-child(2){top:23px}.menu-toggle span:nth-child(3){top:30px}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1000px){.menu-toggle{position:relative;flex:none;padding:0}.nav-links{display:flex;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility 0s .3s}.nav-links.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s,visibility 0s}}
+/* phone layout */
+.menu-register{display:none}
+@media(max-width:720px){
+.nav-links .menu-register{display:block;text-align:center;margin-top:8px;background:var(--pink);color:var(--ink);font-weight:800}
+.hero{padding:28px 0 36px;gap:28px}.hero h1{font-size:clamp(40px,12vw,58px);margin-bottom:18px}
+.hero-copy p{font-size:16px;margin-bottom:22px}.hero-actions{flex-direction:column;gap:10px}.hero-actions .btn{width:100%}
+.hero-copy .hero-date{text-align:center;margin-top:16px}
+.hero-visual{height:260px;grid-template-columns:1fr 14%}
+.why,.gallery,.team{padding:56px 0}.winners{padding-top:56px}
+.benefit{min-height:0;padding:26px 24px}.benefit h3{font-size:23px}.benefit p{font-size:15px}
+.winner-grid{display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px}
+.winner-grid>*{flex:0 0 84%;scroll-snap-align:start}
+.team-card img{width:112px;height:112px;margin-inline:auto}
+}
+/* smaller navbar while scrolling */
+.nav-inner,.lockup img,.lockup i,.nav-cta,.menu-toggle,.site-header{transition:height .25s,margin .25s,transform .3s}
+.site-header.compact{margin-bottom:16px}
+.compact .nav-inner{height:56px}.compact .lockup img{height:40px}.compact .lockup i{height:28px}.compact .nav-cta{height:40px}
+@media(max-width:1000px){.compact .nav-links{top:66px}}
+@media(max-width:720px){.site-header.compact{margin-bottom:12px}.compact .nav-inner{height:52px}.compact .lockup img{height:34px}.compact .lockup i{height:24px}.compact .menu-toggle{transform:scale(.85)}.compact .nav-links{top:60px}}
+/* tighter benefit boxes */
+.benefit{min-height:0;justify-content:flex-start;padding-top:28px;padding-bottom:28px}
+@media(max-width:720px){.benefit{padding-top:20px;padding-bottom:20px}}
+/* about: callout fills the space under the heading */
+.about-grid{grid-template-areas:"title copy" "callout copy";grid-template-rows:auto 1fr;row-gap:12px}
+.about-grid>div:first-child{grid-area:title}.about-copy{grid-area:copy}.about-callout{grid-area:callout;align-self:start}
+.about-copy p:last-child{margin-bottom:0}
+@media(max-width:1000px){.about-grid{grid-template-areas:"title" "copy" "callout";grid-template-rows:auto;gap:0}.about-callout{margin-top:24px}}
+/* about: heading and quote box line up with the text column */
+@media(min-width:1001px){.about-copy{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}.about-copy p{font-size:18px;margin:0}}
+/* swipe dots under winner cards */
+.winner-dots{display:none}
+@media(max-width:720px){.winner-dots{display:flex;justify-content:center;flex-wrap:wrap}.winner-dots button{width:30px;height:32px;padding:0;border:0;background:none;display:grid;place-items:center}
+.winner-dots button:before{content:"";width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .25s,background-color .25s}
+.winner-dots button[aria-current="true"]:before{width:22px;background:var(--pink)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.marquee-window{overflow-x:auto}}
 </style>
 </head>
 <body>
 
-<header class="site-header"><div class="wrap nav-inner"><a class="brand" href="#home" aria-label="Hult Prize IIT Kharagpur home"><span class="lockup"><img src="images/logos/iit-kharagpur-white.png" alt="IIT Kharagpur"><i aria-hidden="true"></i><img src="images/logos/ef-hult-prize.png" alt="EF Hult Prize"></span></a><nav class="nav-links" id="navLinks"><a href="#why">Why participate</a><a href="#about">About</a><a href="#sustainability">Sustainability</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a href="#winners">Winners</a></nav><a class="nav-cta" href="#register">Register now</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button></div></header>
+<header class="site-header"><div class="wrap nav-inner"><a class="brand" href="#home" aria-label="Hult Prize IIT Kharagpur home"><span class="lockup"><img src="images/logos/iit-kharagpur-white.png" alt="IIT Kharagpur"><i aria-hidden="true"></i><img src="images/logos/ef-hult-prize.png" alt="EF Hult Prize"></span></a><nav class="nav-links" id="navLinks"><a href="#why">Why participate</a><a href="#about">About</a><a href="#sustainability">Sustainability</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a href="#winners">Winners</a><a class="menu-register" href="#register">Register now</a></nav><a class="nav-cta" href="#register">Register now</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
 <main id="home">
 <section class="wrap hero"><div class="hero-copy"><h1>Ideas that can change the way we live.</h1><p>The EF Hult Prize at IIT Kharagpur is a student startup competition built around one question: how can business create a better future for people and the planet?</p><div class="hero-actions"><a class="btn" href="#register">Take part in 2027</a><a class="btn btn-ghost" href="#about">About the competition</a></div><p class="hero-date">Event date to be announced soon</p></div><div class="hero-visual"><div class="hero-photo" role="img" aria-label="Audience applauding at the Hult Prize OnCampus round at IIT Kharagpur"><span>OnCampus round, IIT Kharagpur</span></div><div class="hero-bar" aria-hidden="true"></div></div></section>
 <section class="wrap sponsor-band" aria-label="Previous sponsors"><div class="sponsor-label">Previous sponsors</div><div class="marquee-window"><div class="marquee"><div class="sponsor-track"><div class="sponsor-logo"><img src="images/sponsors/punj-lloyd.jpg" alt="Punj Lloyd"></div><div class="sponsor-logo"><img src="images/sponsors/greengine.jpg" alt="Greengine"></div><div class="sponsor-logo"><img src="images/sponsors/inshorts.jpg" alt="Inshorts"></div><div class="sponsor-logo"><img src="images/sponsors/probo.jpg" alt="Probo"></div><div class="sponsor-logo"><img src="images/sponsors/switchon.jpg" alt="SwitchON Foundation"></div><div class="sponsor-logo"><img src="images/sponsors/yellow-straw.jpg" alt="The Yellow Straw"></div></div><div class="sponsor-track" aria-hidden="true"><div class="sponsor-logo"><img src="images/sponsors/punj-lloyd.jpg" alt="Punj Lloyd"></div><div class="sponsor-logo"><img src="images/sponsors/greengine.jpg" alt="Greengine"></div><div class="sponsor-logo"><img src="images/sponsors/inshorts.jpg" alt="Inshorts"></div><div class="sponsor-logo"><img src="images/sponsors/probo.jpg" alt="Probo"></div><div class="sponsor-logo"><img src="images/sponsors/switchon.jpg" alt="SwitchON Foundation"></div><div class="sponsor-logo"><img src="images/sponsors/yellow-straw.jpg" alt="The Yellow Straw"></div></div></div></div></section>
 <section class="why" id="why"><div class="wrap"><div class="section-head"><div><h2 class="section-title">Make your idea<br>go further.</h2></div><p class="section-intro">The Hult Prize is a chance to test an idea against a real problem, learn from people who have built businesses and work with a team beyond your own discipline.</p></div><div class="benefits"><article class="benefit b-build"><h3>Turn a problem into a venture</h3><p>Move beyond an interesting concept and learn how to shape a solution people can actually use.</p></article><article class="benefit b-learn"><h3>Learn from practitioners</h3><p>Meet founders, mentors and judges who can challenge your assumptions and sharpen your thinking.</p></article><article class="benefit b-connect"><h3>Find your people</h3><p>Build a multidisciplinary team and connect with students who care about creating meaningful change.</p></article><article class="benefit b-compete"><h3>Take the idea further</h3><p>Present your work on a global platform and explore the next stages of the competition.</p></article></div></div></section>
-<section class="about" id="about"><div class="wrap about-grid"><div><h2 class="section-title">A business idea.<br>A problem worth solving.</h2></div><div class="about-copy"><p>The EF Hult Prize is a global student entrepreneurship competition that asks teams to develop for-profit business ideas addressing pressing social or environmental challenges.</p><p>At IIT Kharagpur, the campus programme is organised by the Students' International Relations Cell. It brings students together through orientation, practical learning sessions and a campus qualifier.</p><p>Participants are encouraged to explore problems in their communities, understand the people affected and develop solutions that can become viable enterprises.</p><div class="about-callout">The goal is not simply to pitch an idea. It is to understand a problem well enough to build something that can make a measurable difference.</div></div></div></section>
+<section class="about" id="about"><div class="wrap about-grid"><div><h2 class="section-title">A business idea.<br>A problem worth solving.</h2></div><div class="about-copy"><p>The EF Hult Prize is a global student entrepreneurship competition that asks teams to develop for-profit business ideas addressing pressing social or environmental challenges.</p><p>At IIT Kharagpur, the campus programme is organised by the Students' International Relations Cell. It brings students together through orientation, practical learning sessions and a campus qualifier.</p><p>Participants are encouraged to explore problems in their communities, understand the people affected and develop solutions that can become viable enterprises.</p></div><div class="about-callout">The goal is not simply to pitch an idea. It is to understand a problem well enough to build something that can make a measurable difference.</div></div></section>
 <section class="sustainability" id="sustainability"><div class="wrap sustain-grid">
 <div class="sustain-copy"><h2 class="section-title">17 goals.<br>One shared future.</h2><p>The United Nations Sustainable Development Goals are a shared framework for poverty, inequality, climate change, education, health and more. Hult Prize teams use them to find a problem and build a business that helps solve it.</p><p>Pick a goal on the wheel to see the questions a student venture might ask.</p></div>
 <div class="wheel-area"><svg class="wheel" id="sdgWheel" viewBox="-300 -300 600 600" role="group" aria-label="Wheel of the 17 Sustainable Development Goals"><circle class="plate-shadow" cy="14" r="288"/><circle class="plate" r="288"/><g id="segments"></g><circle class="hub" id="hub" r="128"/><g class="hub-text" id="hubText" aria-hidden="true"><text class="hub-num" id="hubNum" y="8">1</text><text class="hub-name" id="hubName" y="44"></text></g></svg><p class="wheel-hint">Drag to turn the wheel, or select a goal</p></div>
@@ -200,7 +242,7 @@ figure{margin:0}
 <script>
 // Navigation
 const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
-function setMenu(open){navLinks.classList.toggle('open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰'}
+function setMenu(open){navLinks.classList.toggle('open',open);menuToggle.setAttribute('aria-expanded',String(open))}
 menuToggle.addEventListener('click',()=>setMenu(!navLinks.classList.contains('open')));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 // Testimonials carousel — replace all sample content with approved, attributed quotes.
@@ -301,5 +343,23 @@ const goals=[['No poverty','End poverty in all its forms everywhere. Consider ho
   narrow.addEventListener('change',()=>select(selected,0,0));
   rot=home();select(0,0,0);
 })();
+</script>
+<script>
+(function(){const h=document.querySelector('.site-header');
+const f=()=>{if(scrollY>60)h.classList.add('compact');else if(scrollY<10)h.classList.remove('compact')};
+addEventListener('scroll',f,{passive:true});f()})();
+</script>
+<script>
+(function(){const g=document.querySelector('.winner-grid'),cards=[...g.children],box=document.createElement('div');
+box.className='winner-dots';
+const left=c=>c.getBoundingClientRect().left-cards[0].getBoundingClientRect().left;
+const dots=cards.map((c,i)=>{const b=document.createElement('button');b.type='button';
+b.setAttribute('aria-label','Show winners of '+c.querySelector('strong').textContent);
+b.onclick=()=>g.scrollTo({left:left(c),behavior:'smooth'});box.append(b);return b});
+g.after(box);
+function mark(){let n=0;cards.forEach((c,i)=>{if(Math.abs(left(c)-g.scrollLeft)<Math.abs(left(cards[n])-g.scrollLeft))n=i});
+if(g.scrollLeft>=g.scrollWidth-g.clientWidth-2)n=cards.length-1;
+dots.forEach((d,i)=>d.setAttribute('aria-current',i===n))}
+g.addEventListener('scroll',mark,{passive:true});mark()})();
 </script>
 </body></html>
