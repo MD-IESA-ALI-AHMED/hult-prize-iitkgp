@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#150007"><meta name="description" content="EF Hult Prize at IIT Kharagpur — student entrepreneurship for a more sustainable world.">
+<link rel="icon" href="images/logos/iit-kharagpur.png">
+<title>EF Hult Prize at IIT Kharagpur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#150007;--paper:#fbf9f6;--white:#fff;--pink:#ff329b;--purple:#8a2890;--midnight:#292563;--sky:#12b1e7;--muted:#716a6d;--line:#ded9d5;--soft:#f1eeea;--text:#51484d;--font:'Figtree',Arial,sans-serif;--r-sm:16px;--r-md:28px;--r-lg:44px;--pill:999px;--brand:linear-gradient(165deg,var(--sky),var(--purple) 55%,var(--pink))}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{width:min(1240px,calc(100% - 64px));margin-inline:auto}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
+.section-title{font-size:clamp(34px,4.3vw,58px);line-height:1.04;letter-spacing:-.04em;margin:0 0 20px;font-weight:800}
+.section-intro{font-size:17px;line-height:1.65;color:var(--text);max-width:480px;margin:0}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:52px}.section-head .section-title{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:var(--pill);border:2px solid var(--ink);background:var(--ink);color:var(--white);font-weight:700;font-size:15px;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--soft);border-color:var(--soft)}
+.btn-light{background:var(--white);border-color:var(--white);color:var(--ink)}.btn-light:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
+
+/* navigation: a floating capsule */
+.site-header{position:sticky;top:12px;z-index:50;margin-top:12px}
+.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 12px 0 24px;background:var(--ink);color:var(--white);border-radius:var(--pill);position:relative}
+.brand{display:flex;align-items:center;gap:13px}
+.lockup{display:flex;align-items:center;gap:14px}.lockup img{height:56px;width:auto}.lockup i{width:2px;height:40px;border-radius:var(--pill);background:var(--white)}
+.footer-brand .lockup{margin-bottom:24px}
+.nav-links{display:flex;gap:4px;font-size:14px;font-weight:500}.nav-links a{padding:9px 13px;border-radius:var(--pill);transition:background-color .2s}.nav-links a:hover{background:var(--midnight)}
+.nav-cta{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:var(--pill);background:var(--pink);color:var(--ink);font-size:14px;font-weight:800;white-space:nowrap}.nav-cta:hover{background:var(--white);color:var(--ink)}
+.menu-toggle{display:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--midnight);color:var(--white);font-size:22px}
+
+/* hero: the two-bar brand mark, scaled up to frame the photograph */
+.hero{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center;padding:64px 0 72px}
+.hero h1{font-size:clamp(46px,6.2vw,86px);line-height:.98;letter-spacing:-.048em;margin:0 0 28px;font-weight:900}
+.hero-copy p{font-size:18px;line-height:1.65;color:var(--text);max-width:470px;margin:0 0 34px}
+.hero-copy .hero-date{margin:20px 0 0;font-size:15px;font-weight:700;color:var(--purple)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{display:grid;grid-template-columns:1fr 24%;gap:14px;height:540px}
+.hero-photo{position:relative;border-radius:var(--r-md) 170px var(--r-md) var(--r-md);background:linear-gradient(135deg,rgba(41,37,99,.12),rgba(255,50,155,.18)),url('images/events/audience.jpg') 62% center/cover,var(--line)}
+.hero-photo span{position:absolute;left:18px;bottom:18px;background:var(--white);border-radius:var(--pill);padding:10px 18px;font-size:13px;font-weight:700}
+.hero-bar{border-radius:var(--r-md) 120px var(--r-md) var(--r-md);background:var(--brand)}
+
+/* sponsors */
+.sponsor-band{background:var(--white);border-radius:var(--pill);display:flex;align-items:center;overflow:hidden;padding:18px 0 18px 36px;gap:28px}
+.sponsor-label{flex:none;font-size:14px;font-weight:700;color:var(--muted);max-width:150px;line-height:1.35}
+.marquee-window{overflow:hidden;flex:1;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee{display:flex;width:max-content;animation:marquee 34s linear infinite}.marquee:hover{animation-play-state:paused}
+.sponsor-logo img{max-width:100%;height:62px;object-fit:contain}
+.sponsor-track{display:flex;gap:14px;padding-right:14px}
+.sponsor-logo{display:grid;place-items:center;width:170px;height:84px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 18px;text-align:center;font-size:15px;font-weight:800;white-space:nowrap;color:var(--text)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* why participate */
+.why{padding:128px 0 112px}
+.benefits{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.benefit{border-radius:var(--r-md);padding:36px;min-height:264px;display:flex;flex-direction:column;justify-content:flex-end}
+.benefit h3{font-size:28px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px}.benefit p{font-size:16px;line-height:1.6;margin:0;max-width:420px}
+.b-build{grid-column:span 7;background:var(--purple);color:var(--white);border-top-right-radius:120px}
+.b-learn{grid-column:span 5;background:var(--soft)}
+.b-connect{grid-column:span 5;background:var(--sky)}
+.b-compete{grid-column:span 7;background:var(--pink);border-bottom-right-radius:120px}
+
+/* about */
+.about{background:var(--white);border-radius:var(--r-lg);padding:88px 0}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:start}
+.about-copy p{font-size:17px;line-height:1.8;color:var(--text);margin:0 0 20px}
+.about-callout{margin:32px 0 0;padding:32px 36px;background:var(--midnight);color:var(--white);border-radius:var(--r-md) 80px var(--r-md) var(--r-md);font-size:21px;font-weight:700;line-height:1.45;letter-spacing:-.015em}
+
+/* sustainability wheel */
+.sustainability{background:var(--midnight);color:var(--white);border-radius:var(--r-lg);margin:96px 12px 0;padding:80px 0}
+.sustain-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"intro wheel" "detail wheel";grid-template-rows:auto 1fr;column-gap:56px;row-gap:28px}
+.sustain-copy{grid-area:intro}.sustain-copy p{font-size:16px;line-height:1.75;color:var(--soft);margin:0 0 12px;max-width:460px}
+.sustain-detail{grid-area:detail}
+.goal-detail{background:var(--white);color:var(--ink);border-radius:var(--r-md);padding:28px 30px;min-height:208px}
+.goal-detail h3{display:flex;align-items:center;gap:12px;font-size:23px;line-height:1.2;letter-spacing:-.025em;margin:0 0 12px}
+.goal-swatch{flex:none;width:14px;height:34px;border-radius:var(--pill);transition:background-color .3s}
+.goal-detail p{font-size:15px;line-height:1.65;color:var(--text);margin:0}
+.wheel-controls{display:flex;gap:10px;margin-top:16px}
+.wheel-controls button{height:52px;border-radius:var(--pill);border:0;background:rgba(255,255,255,.12);color:var(--white);font-size:14px;font-weight:700;transition:background-color .2s,color .2s}
+.wheel-controls button:hover{background:var(--pink);color:var(--ink)}
+.wheel-controls .round{width:52px;display:grid;place-items:center;padding:0}
+.wheel-controls .spin{padding:0 26px;background:var(--pink);color:var(--ink)}.wheel-controls .spin:hover{background:var(--white)}
+.chevron{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wheel-area{grid-area:wheel;align-self:center;text-align:center}
+.wheel{width:100%;max-width:660px;display:block;margin:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;overflow:visible}
+.wheel.dragging{cursor:grabbing}
+.plate-shadow{fill:var(--ink);opacity:.28}.plate{fill:var(--white)}
+.seg{cursor:pointer;outline:none}
+.seg path{transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.seg text{fill:var(--white);font:800 17px var(--font);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.seg.dark-text text{fill:var(--ink)}
+.seg:hover path{opacity:.82}
+.seg:focus-visible path{stroke:var(--ink);stroke-width:4}
+.hub{transition:fill .3s}
+.hub-text{fill:var(--white);text-anchor:middle;font-family:var(--font);transition:fill .3s;pointer-events:none}
+.hub-num{font-size:86px;font-weight:900;letter-spacing:-.04em}.hub-name{font-size:16px;font-weight:700}
+.wheel-hint{font-size:14px;color:var(--line);margin:18px 0 0}
+
+/* gallery */
+.gallery{padding:120px 0 112px}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:250px 250px;gap:16px}
+.gallery-tile{position:relative;border-radius:var(--r-md);overflow:hidden;background:var(--soft);display:flex;align-items:flex-end;padding:18px}
+.gallery-tile:first-child{grid-row:span 2;border-top-right-radius:150px}
+.gallery-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gallery-tile figcaption{position:relative;background:var(--white);border-radius:var(--pill);padding:10px 18px;font-size:13px;font-weight:700}
+figure{margin:0}
+
+/* testimonials */
+.testimonials{background:var(--soft);border-radius:var(--r-lg);padding:88px 0}
+.testimonial-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:64px;align-items:center}
+.testimonial-card{background:var(--white);border-radius:var(--r-md) 130px var(--r-md) var(--r-md);padding:56px}
+.quote-text{margin:0 0 36px;min-height:5.4em;font-size:clamp(21px,2.4vw,30px);line-height:1.35;letter-spacing:-.025em;font-weight:600}
+.quote-person{display:flex;justify-content:space-between;align-items:center;gap:16px}.quote-person strong{display:block;font-size:15px}.quote-person span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.carousel-controls{display:flex;gap:8px}.carousel-controls button{width:48px;height:48px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;padding:0}.carousel-controls button:hover{background:var(--ink);color:var(--white)}
+
+/* winners */
+.winners{padding:120px 0 0}
+.winner-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.winner-card{background:var(--white);border-radius:var(--r-md);padding:10px 10px 26px}
+.winner-year{min-height:150px;border-radius:20px 90px 20px 20px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--soft)}
+.winner-year strong{font-size:58px;font-weight:900;line-height:1;letter-spacing:-.04em}.winner-year span{font-size:14px;font-weight:700;margin-top:8px}
+.winner-card:nth-child(1) .winner-year{background:var(--brand);color:var(--white)}.winner-card:nth-child(2) .winner-year{background:var(--purple);color:var(--white)}.winner-card:nth-child(3) .winner-year{background:var(--pink)}.winner-card:nth-child(4) .winner-year{background:var(--sky)}.winner-card:nth-child(5) .winner-year{background:var(--midnight);color:var(--white)}
+.winner-year.has-photo{position:relative;overflow:hidden;min-height:0;height:250px;align-items:flex-start;padding:14px}.winner-year.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.winner-year.has-photo strong,.winner-year.has-photo span{position:relative;background:var(--white);color:var(--ink);border-radius:var(--pill);margin:0}.winner-year.has-photo strong{font-size:22px;padding:8px 16px}.winner-year.has-photo span{font-size:12px;padding:6px 12px;margin-top:6px}
+.winner-year:not(.has-photo){min-height:250px}
+.winner-copy{padding:22px 14px 0}.winner-copy h3{font-size:24px;letter-spacing:-.025em;margin:0 0 14px}
+.winner-note{display:inline-block;margin:0 0 16px;background:var(--soft);color:var(--purple);border-radius:var(--pill);padding:7px 14px;font-size:13px;font-weight:700}
+.winner-copy dl{margin:0;display:grid;gap:12px}.winner-copy dt{font-size:12px;color:var(--muted)}.winner-copy dd{margin:2px 0 0;font-size:14px;line-height:1.55;font-weight:600}
+.judges-head{margin-top:112px}
+.judge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.judge{background:var(--white);border-radius:var(--r-md);padding:10px 10px 24px}
+.judge img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px 80px 20px 20px}
+.judge figcaption{padding:18px 12px 0}.judge strong{display:block;font-size:19px;letter-spacing:-.02em}.judge span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+
+/* team */
+.team{padding:120px 0}
+.team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:48px 24px}
+.team-card{text-align:center;width:calc(25% - 18px)}
+.team-photo{width:100%;max-width:220px;aspect-ratio:1;margin:0 auto 20px;border-radius:50%;object-fit:cover;background:var(--soft)}
+.team-card h3{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}.team-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+
+/* call to action and footer */
+.inspired{background:var(--pink);border-radius:var(--r-lg) 180px var(--r-lg) var(--r-lg);padding:80px 72px;display:flex;justify-content:space-between;align-items:center;gap:48px}
+.inspired h2{font-size:clamp(36px,5vw,66px);line-height:1.02;letter-spacing:-.045em;margin:0;max-width:700px}.inspired p{font-size:17px;line-height:1.6;margin:20px 0 0;max-width:520px}
+.footer{background:var(--ink);color:var(--white);border-radius:var(--r-lg) var(--r-lg) 0 0;margin-top:96px;padding:72px 0 28px}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px}
+.footer-brand{font-size:22px;font-weight:800;letter-spacing:-.025em;max-width:300px}.footer-brand p{font-size:14px;font-weight:400;line-height:1.65;letter-spacing:0;color:var(--line)}
+.footer h4{font-size:15px;color:var(--pink);margin:0 0 18px}.footer-col a,.footer-col span{display:block;font-size:14px;line-height:1.5;color:var(--soft);margin-bottom:12px}.footer-col a:hover{color:var(--pink)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.16);padding-top:22px;display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--line)}
+
+@media(max-width:1120px){.nav-inner{padding-left:18px}.nav-links{gap:0;font-size:13px}.nav-links a{padding:8px 9px}}
+@media(max-width:1000px){
+.menu-toggle{display:block}.nav-cta{margin-left:auto}
+.nav-links{display:none;position:absolute;top:82px;left:0;right:0;flex-direction:column;background:var(--ink);border-radius:var(--r-md);padding:14px;font-size:16px}.nav-links.open{display:flex}.nav-links a{padding:12px 16px}
+.hero,.about-grid,.testimonial-layout{grid-template-columns:1fr;gap:40px}
+.sustain-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "wheel" "detail";grid-template-rows:auto}
+.section-head,.inspired{flex-direction:column;align-items:flex-start;gap:24px}
+.winner-grid,.judge-grid{grid-template-columns:repeat(2,1fr)}.team-card{width:calc(50% - 12px)}
+.footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+.wrap{width:calc(100% - 32px)}.site-header{top:8px;margin-top:8px}.nav-inner{height:64px;padding:0 8px 0 16px;gap:10px}.nav-cta{display:none}.lockup{gap:11px}.lockup img{height:44px}.lockup i{height:32px}.menu-toggle{margin-left:auto}.nav-links{top:72px}
+.hero{padding:44px 0 48px}.hero-visual{height:340px;gap:10px;grid-template-columns:1fr 20%}.hero-photo{border-top-right-radius:96px}.hero-bar{border-top-right-radius:60px}
+.sponsor-band{flex-direction:column;align-items:stretch;border-radius:var(--r-md);padding:20px 0;gap:14px}.sponsor-label{max-width:none;text-align:center}
+.why,.gallery,.team{padding:80px 0}.winners{padding-top:80px}.section-head{margin-bottom:34px}
+.benefit{grid-column:span 12;min-height:220px;padding:28px}.b-build{border-top-right-radius:90px}.b-compete{border-bottom-right-radius:90px}
+.about,.testimonials{padding:56px 0;border-radius:var(--r-md)}
+.sustainability{margin:40px 8px 0;padding:52px 0;border-radius:var(--r-md)}.seg text{font-size:24px}.hub-name{font-size:21px}.goal-detail{padding:24px;min-height:250px}
+.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:260px 180px 180px;gap:10px}.gallery-tile{padding:10px}.gallery-tile:first-child{grid-column:span 2;grid-row:auto;border-top-right-radius:100px}.gallery-tile figcaption{border-radius:var(--r-sm);padding:8px 12px}
+.quote-text{min-height:8.1em}.testimonial-card{padding:32px 24px;border-top-right-radius:80px}
+.winner-grid{grid-template-columns:1fr}.judges-head{margin-top:72px}.judge-grid{gap:10px}.judge{padding:7px 7px 18px}.judge img{border-radius:18px 54px 18px 18px}.judge figcaption{padding:12px 6px 0}.judge strong{font-size:16px}.judge span{font-size:12px}
+.inspired{padding:48px 26px;border-radius:var(--r-md) 90px var(--r-md) var(--r-md)}
+.footer{margin-top:56px;padding-top:52px}.footer-brand{grid-column:span 2}.footer-bottom{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.marquee-window{overflow-x:auto}}
+</style>
+</head>
+<body>
+
+<header class="site-header"><div class="wrap nav-inner"><a class="brand" href="#home" aria-label="Hult Prize IIT Kharagpur home"><span class="lockup"><img src="images/logos/iit-kharagpur-white.png" alt="IIT Kharagpur"><i aria-hidden="true"></i><img src="images/logos/ef-hult-prize.png" alt="EF Hult Prize"></span></a><nav class="nav-links" id="navLinks"><a href="#why">Why participate</a><a href="#about">About</a><a href="#sustainability">Sustainability</a><a href="#gallery">Gallery</a><a href="#team">Team</a><a href="#winners">Winners</a></nav><a class="nav-cta" href="#register">Register now</a><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button></div></header>
+<main id="home">
+<section class="wrap hero"><div class="hero-copy"><h1>Ideas that can change the way we live.</h1><p>The EF Hult Prize at IIT Kharagpur is a student startup competition built around one question: how can business create a better future for people and the planet?</p><div class="hero-actions"><a class="btn" href="#register">Take part in 2027</a><a class="btn btn-ghost" href="#about">About the competition</a></div><p class="hero-date">Event date to be announced soon</p></div><div class="hero-visual"><div class="hero-photo" role="img" aria-label="Audience applauding at the Hult Prize OnCampus round at IIT Kharagpur"><span>OnCampus round, IIT Kharagpur</span></div><div class="hero-bar" aria-hidden="true"></div></div></section>
+<section class="wrap sponsor-band" aria-label="Previous sponsors"><div class="sponsor-label">Previous sponsors</div><div class="marquee-window"><div class="marquee"><div class="sponsor-track"><div class="sponsor-logo"><img src="images/sponsors/punj-lloyd.jpg" alt="Punj Lloyd"></div><div class="sponsor-logo"><img src="images/sponsors/greengine.jpg" alt="Greengine"></div><div class="sponsor-logo"><img src="images/sponsors/inshorts.jpg" alt="Inshorts"></div><div class="sponsor-logo"><img src="images/sponsors/probo.jpg" alt="Probo"></div><div class="sponsor-logo"><img src="images/sponsors/switchon.jpg" alt="SwitchON Foundation"></div><div class="sponsor-logo"><img src="images/sponsors/yellow-straw.jpg" alt="The Yellow Straw"></div></div><div class="sponsor-track" aria-hidden="true"><div class="sponsor-logo"><img src="images/sponsors/punj-lloyd.jpg" alt="Punj Lloyd"></div><div class="sponsor-logo"><img src="images/sponsors/greengine.jpg" alt="Greengine"></div><div class="sponsor-logo"><img src="images/sponsors/inshorts.jpg" alt="Inshorts"></div><div class="sponsor-logo"><img src="images/sponsors/probo.jpg" alt="Probo"></div><div class="sponsor-logo"><img src="images/sponsors/switchon.jpg" alt="SwitchON Foundation"></div><div class="sponsor-logo"><img src="images/sponsors/yellow-straw.jpg" alt="The Yellow Straw"></div></div></div></div></section>
+<section class="why" id="why"><div class="wrap"><div class="section-head"><div><h2 class="section-title">Make your idea<br>go further.</h2></div><p class="section-intro">The Hult Prize is a chance to test an idea against a real problem, learn from people who have built businesses and work with a team beyond your own discipline.</p></div><div class="benefits"><article class="benefit b-build"><h3>Turn a problem into a venture</h3><p>Move beyond an interesting concept and learn how to shape a solution people can actually use.</p></article><article class="benefit b-learn"><h3>Learn from practitioners</h3><p>Meet founders, mentors and judges who can challenge your assumptions and sharpen your thinking.</p></article><article class="benefit b-connect"><h3>Find your people</h3><p>Build a multidisciplinary team and connect with students who care about creating meaningful change.</p></article><article class="benefit b-compete"><h3>Take the idea further</h3><p>Present your work on a global platform and explore the next stages of the competition.</p></article></div></div></section>
+<section class="about" id="about"><div class="wrap about-grid"><div><h2 class="section-title">A business idea.<br>A problem worth solving.</h2></div><div class="about-copy"><p>The EF Hult Prize is a global student entrepreneurship competition that asks teams to develop for-profit business ideas addressing pressing social or environmental challenges.</p><p>At IIT Kharagpur, the campus programme is organised by the Students' International Relations Cell. It brings students together through orientation, practical learning sessions and a campus qualifier.</p><p>Participants are encouraged to explore problems in their communities, understand the people affected and develop solutions that can become viable enterprises.</p><div class="about-callout">The goal is not simply to pitch an idea. It is to understand a problem well enough to build something that can make a measurable difference.</div></div></div></section>
+<section class="sustainability" id="sustainability"><div class="wrap sustain-grid">
+<div class="sustain-copy"><h2 class="section-title">17 goals.<br>One shared future.</h2><p>The United Nations Sustainable Development Goals are a shared framework for poverty, inequality, climate change, education, health and more. Hult Prize teams use them to find a problem and build a business that helps solve it.</p><p>Pick a goal on the wheel to see the questions a student venture might ask.</p></div>
+<div class="wheel-area"><svg class="wheel" id="sdgWheel" viewBox="-300 -300 600 600" role="group" aria-label="Wheel of the 17 Sustainable Development Goals"><circle class="plate-shadow" cy="14" r="288"/><circle class="plate" r="288"/><g id="segments"></g><circle class="hub" id="hub" r="128"/><g class="hub-text" id="hubText" aria-hidden="true"><text class="hub-num" id="hubNum" y="8">1</text><text class="hub-name" id="hubName" y="44"></text></g></svg><p class="wheel-hint">Drag to turn the wheel, or select a goal</p></div>
+<div class="sustain-detail"><div class="goal-detail" aria-live="polite"><h3><span class="goal-swatch" id="goalSwatch"></span><span id="goalTitle">No poverty</span></h3><p id="goalDescription">End poverty in all its forms everywhere.</p></div><div class="wheel-controls"><button class="round" id="wheelPrev" aria-label="Previous goal"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round" id="wheelNext" aria-label="Next goal"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button class="spin" id="wheelSpin">Spin the wheel</button></div></div>
+</div></section>
+<section class="gallery" id="gallery"><div class="wrap"><div class="section-head"><div><h2 class="section-title">The people behind<br>the possibilities.</h2></div><p class="section-intro">Moments from past OnCampus rounds at IIT Kharagpur.</p></div><div class="gallery-grid"><figure class="gallery-tile"><img src="images/events/oncampus-2025.jpg" alt="Participants and organisers of the 2025 OnCampus round" loading="lazy"><figcaption>OnCampus round 2025</figcaption></figure><figure class="gallery-tile"><img src="images/events/pitch-presentation.jpg" alt="A participant presenting a team execution strategy" loading="lazy"><figcaption>On stage</figcaption></figure><figure class="gallery-tile"><img src="images/events/jury.jpg" alt="Five jury members standing together" loading="lazy"><figcaption>The jury</figcaption></figure><figure class="gallery-tile"><img src="images/events/participants.jpg" alt="Participants seated during the event" loading="lazy"><figcaption>Participants</figcaption></figure><figure class="gallery-tile"><img src="images/events/oncampus-2023.jpg" alt="Participants of the 2023 OnCampus round" loading="lazy"><figcaption>OnCampus round 2023</figcaption></figure></div></div></section>
+<section class="testimonials"><div class="wrap testimonial-layout"><div><h2 class="section-title">What the experience can mean.</h2><p class="section-intro">From past participants, judges and the Hult Prize Foundation.</p></div><div class="testimonial-card"><blockquote class="quote-text" id="quoteText">The Hult Prize was a great starting point for exploring social entrepreneurship. It gave us the opportunity to develop an MVP from scratch and run pilot projects with a few firms.</blockquote><div class="quote-person"><div><strong id="quoteName">Nikhil Lahane</strong><span id="quoteRole">Team CarbonCrop Solutions, OnCampus winners 2024</span></div><div class="carousel-controls"><button id="quotePrev" aria-label="Previous testimonial"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="quoteNext" aria-label="Next testimonial"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div></div></section>
+<section class="winners" id="winners"><div class="wrap"><div class="section-head"><h2 class="section-title">Our winning teams,<br>year by year.</h2><p class="section-intro">Each OnCampus round winner earns the chance to represent IIT Kharagpur at the next stage of the Hult Prize.</p></div><div class="winner-grid"><article class="winner-card"><div class="winner-year"><strong>2026</strong><span>7 February 2026</span></div><div class="winner-copy"><h3>Team Kinetix</h3><dl><div><dt>Campus Director</dt><dd>Ishan Yash Patel</dd></div><div><dt>Deputy Campus Director</dt><dd>Machavolu Venkata Sushanth</dd></div><div><dt>Judges</dt><dd>Arnab Basu, Anurag Singal, Mukul Anand, Sundeep Tibrewal</dd></div></dl></div></article><article class="winner-card"><div class="winner-year has-photo"><img src="images/events/oncampus-2025.jpg" alt="OnCampus round 2025" loading="lazy"><strong>2025</strong><span>15 February 2025</span></div><div class="winner-copy"><h3>Team Touchwood</h3><dl><div><dt>Campus Director</dt><dd>Sanchay Baranwal</dd></div><div><dt>Deputy Campus Director</dt><dd>Kritin Jain</dd></div><div><dt>Judges</dt><dd>Arnab Ray, Roni Mondal, Surojit Roy</dd></div></dl></div></article><article class="winner-card"><div class="winner-year has-photo"><img src="images/events/oncampus-2024.jpg" alt="OnCampus round 2024" loading="lazy"><strong>2024</strong><span>4 February 2024</span></div><div class="winner-copy"><h3>Team CarbonCrop Solutions</h3><dl><div><dt>Campus Director</dt><dd>Ashish Thakur</dd></div><div><dt>Deputy Campus Director</dt><dd>Akshat Agarwal</dd></div><div><dt>Judges</dt><dd>Trina Das, Mukul Singhee, Aaquib Hussain, Nikhil Agarwal</dd></div></dl></div></article><article class="winner-card"><div class="winner-year has-photo"><img src="images/events/oncampus-2023.jpg" alt="OnCampus round 2023" loading="lazy"><strong>2023</strong><span>26 February 2023</span></div><div class="winner-copy"><h3>Team Strawdeshi</h3><p class="winner-note">Went on to win the Mumbai Summit</p><dl><div><dt>Campus Director</dt><dd>Satyam Verma</dd></div><div><dt>Deputy Campus Director</dt><dd>Samarth Singh</dd></div><div><dt>Judges</dt><dd>Aaquib Hussain, Chandralika Hazarika, Shivang Desai, Praabal Kumar Basu, Shailesh Ganeriwala</dd></div></dl></div></article><article class="winner-card"><div class="winner-year has-photo"><img src="images/events/participants.jpg" alt="OnCampus round 2022" loading="lazy"><strong>2022</strong><span>6 March 2022</span></div><div class="winner-copy"><h3>Team Grameen Setu</h3><dl><div><dt>Campus Director</dt><dd>Ranabir Basu</dd></div><div><dt>Deputy Campus Director</dt><dd>S.S.S. Vardhan</dd></div><div><dt>Judges</dt><dd>Prof. Arindam Mondal, Prof. Shantanu Sarkar, Subhajit Saha, Vishal Kumar</dd></div></dl></div></article><article class="winner-card"><div class="winner-year has-photo"><img src="images/events/participants.jpg" alt="OnCampus round 2021" loading="lazy"><strong>2021</strong></div><div class="winner-copy"><h3>Team EatStreet</h3><dl><div><dt>Campus Director</dt><dd>Suman Kumari</dd></div><div><dt>Judges</dt><dd>Sanchit Garg, Prakash, Manish Sahu, Avijit Das, Snehja Sanganeria</dd></div></dl></div></article></div>
+<div class="section-head judges-head"><h2 class="section-title">The 2026<br>judging panel.</h2><p class="section-intro">The experts who assessed last year’s teams.</p></div><div class="judge-grid"><figure class="judge"><img src="images/judges/arnab-basu.jpg" alt="Arnab Basu" loading="lazy"><figcaption><strong>Arnab Basu</strong><span>Co-founder and CEO, Yancha</span></figcaption></figure><figure class="judge"><img src="images/judges/anurag-singal.jpg" alt="Anurag Singal" loading="lazy"><figcaption><strong>Anurag Singal</strong><span>Founder, Betafin Partners and CAJobPortal.com</span></figcaption></figure><figure class="judge"><img src="images/judges/mukul-anand.jpg" alt="Mukul Anand" loading="lazy"><figcaption><strong>Mukul Anand</strong><span>Co-founder and CPO, Rehook.ai</span></figcaption></figure><figure class="judge"><img src="images/judges/sundeep-tibrewal.jpg" alt="Sundeep Tibrewal" loading="lazy"><figcaption><strong>Sundeep Tibrewal</strong><span>Venture investor and capital advisor, Airdhan Capital Advisors</span></figcaption></figure></div></div></section>
+<section class="team" id="team"><div class="wrap"><div class="section-head"><h2 class="section-title">Meet the people<br>making it happen.</h2><p class="section-intro">This year’s organising team from the Students’ International Relations Cell.</p></div><div class="team-grid"><article class="team-card"><img class="team-photo" src="images/team/md-iesa-ali-ahmed.jpg" alt="Md Iesa Ali Ahmed" loading="lazy"><h3>Md Iesa Ali Ahmed</h3><p>Campus Director</p></article><article class="team-card"><img class="team-photo" src="images/team/hetarth-somani.jpg" alt="Hetarth Somani" loading="lazy"><h3>Hetarth Somani</h3><p>Deputy Campus Director</p></article><article class="team-card"><img class="team-photo" src="images/team/sumit-nahak.jpg" alt="Sumit Nahak" loading="lazy"><h3>Sumit Nahak</h3><p>Head, Partnerships & Collaborations</p></article><article class="team-card"><img class="team-photo" src="images/team/abhishek-lakote.jpg" alt="Abhishek Lakote" loading="lazy"><h3>Abhishek Lakote</h3><p>Head, Experts & Judges Support</p></article><article class="team-card"><img class="team-photo" src="images/team/harsh-chauhan.jpg" alt="Harsh Chauhan" loading="lazy"><h3>Harsh Chauhan</h3><p>Head, Experts & Judges Support</p></article><article class="team-card"><img class="team-photo" src="images/team/rithika-s.jpg" alt="Rithika S" loading="lazy"><h3>Rithika S</h3><p>Head, Events</p></article><article class="team-card"><img class="team-photo" src="images/team/bidisha-mondal.jpg" alt="Bidisha Mondal" loading="lazy"><h3>Bidisha Mondal</h3><p>Head, Marketing & Communications</p></article></div></div></section>
+<section class="wrap inspired" id="register"><div><h2>Inspired to build something that matters?</h2><p>Bring your perspective, find your team and take the first step towards a venture with purpose.</p></div><a class="btn btn-light" href="https://www.hultprize.org/" target="_blank" rel="noopener">Register now</a></section>
+</main>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><span class="lockup"><img src="images/logos/iit-kharagpur-white.png" alt="IIT Kharagpur"><i aria-hidden="true"></i><img src="images/logos/ef-hult-prize.png" alt="EF Hult Prize"></span>EF Hult Prize at IIT Kharagpur<p>A campus programme organised by the Students' International Relations Cell, Indian Institute of Technology Kharagpur.</p></div><div class="footer-col"><h4>Explore</h4><a href="#why">Why participate</a><a href="#about">About the event</a><a href="#sustainability">Sustainability</a><a href="#gallery">Gallery</a></div><div class="footer-col"><h4>Campus</h4><a href="#team">Organising team</a><a href="#winners">Previous winners</a><a href="#register">Registration</a><a href="https://www.instagram.com/irc.iitkgp/" target="_blank" rel="noopener">SIRC Instagram</a></div><div class="footer-col"><h4>Useful links</h4><a href="https://www.hultprize.org/" target="_blank" rel="noopener">Global Hult Prize</a><a href="mailto:irc@iitkgp.ac.in">irc@iitkgp.ac.in</a><span>Indian Institute of Technology Kharagpur</span></div></div><div class="footer-bottom"><span>© 2027 Students' International Relations Cell, IIT Kharagpur</span><span>Built around ideas, enterprise and impact.</span></div></div></footer>
+<script>
+// Navigation
+const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
+function setMenu(open){navLinks.classList.toggle('open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰'}
+menuToggle.addEventListener('click',()=>setMenu(!navLinks.classList.contains('open')));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+// Testimonials carousel — replace all sample content with approved, attributed quotes.
+const testimonials=[{"quote": "The Hult Prize was a great starting point for exploring social entrepreneurship. It gave us the opportunity to develop an MVP from scratch and run pilot projects with a few firms.", "name": "Nikhil Lahane", "role": "Team CarbonCrop Solutions, OnCampus winners 2024"}, {"quote": "The Hult Prize was well organised by the IIT Kgp team. It was really fun to have judged some amazing innovative ideas during the event.", "name": "Priyanjit Ghosh", "role": "CEO, Logy.ai. Hult Prize 2024"}, {"quote": "I was truly amazed by the amount and quality of work that some teams had put into their projects, showcasing their dedication and innovative thinking.", "name": "Nikhil Agarwal", "role": "Judge, Hult Prize 2024"}, {"quote": "Social entrepreneurship is more than a concept. It’s a movement.", "name": "Supriya Jangre", "role": "Regional Manager, Central and South Asia, Hult Prize Foundation"}];let qIndex=0;function showQuote(){const q=testimonials[qIndex];document.getElementById('quoteText').textContent=q.quote;document.getElementById('quoteName').textContent=q.name;document.getElementById('quoteRole').textContent=q.role}document.getElementById('quotePrev').onclick=()=>{qIndex=(qIndex+testimonials.length-1)%testimonials.length;showQuote()};document.getElementById('quoteNext').onclick=()=>{qIndex=(qIndex+1)%testimonials.length;showQuote()};
+
+// Sustainability wheel (self-contained SVG, no libraries)
+const goals=[['No poverty','End poverty in all its forms everywhere. Consider how access to income, services and economic opportunity can be improved.','#E5243B'],['Zero hunger','End hunger, improve nutrition and support sustainable agriculture. Consider affordability, food access and resilient supply chains.','#DDA63A'],['Good health and well-being','Ensure healthy lives and promote well-being. Consider prevention, care access, health infrastructure and affordable services.','#4C9F38'],['Quality education','Ensure inclusive and equitable quality education. Consider access, learning outcomes, skills and lifelong learning.','#C5192D'],['Gender equality','Achieve gender equality and empower all women and girls. Consider safety, equal opportunity, access and representation.','#FF3A21'],['Clean water and sanitation','Ensure availability and sustainable management of water and sanitation. Consider clean water access, treatment and reuse.','#26BDE2'],['Affordable and clean energy','Ensure access to affordable, reliable, sustainable and modern energy. Consider efficiency, renewables and energy access.','#FCC30B'],['Decent work and economic growth','Promote sustained, inclusive and sustainable economic growth and decent work. Consider livelihoods, productivity and fair employment.','#A21942'],['Industry, innovation and infrastructure','Build resilient infrastructure, promote inclusive industrialisation and foster innovation. Consider access, affordability and local production.','#FD6925'],['Reduced inequalities','Reduce inequality within and among countries. Consider inclusive services, fair access and economic participation.','#DD1367'],['Sustainable cities and communities','Make cities inclusive, safe, resilient and sustainable. Consider housing, transport, waste, public space and local services.','#FD9D24'],['Responsible consumption and production','Ensure sustainable consumption and production patterns. Consider circular design, repair, reuse and responsible supply chains.','#BF8B2E'],['Climate action','Take urgent action to combat climate change and its impacts. Consider adaptation, mitigation and climate resilience.','#3F7E44'],['Life below water','Conserve and sustainably use oceans, seas and marine resources. Consider pollution, coastal livelihoods and marine ecosystems.','#0A97D9'],['Life on land','Protect terrestrial ecosystems and halt biodiversity loss. Consider land restoration, forests, soil and sustainable agriculture.','#56C02B'],['Peace, justice and strong institutions','Promote peaceful and inclusive societies and access to justice. Consider transparency, accountability and equitable services.','#00689D'],['Partnerships for the goals','Strengthen the means of implementation and revitalise global partnerships. Consider collaboration, shared infrastructure and financing.','#19486A']];
+(function(){
+  const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+  const wheel=$('sdgWheel'),step=360/goals.length,OUT=262,IN=142,CORNER=11,GAP=6,MID=(OUT+IN)/2;
+  const narrow=matchMedia('(max-width:1000px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  const rad=d=>d*Math.PI/180;
+  const pt=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
+  // Ring segment with rounded corners and an even gap, centred on 0 degrees.
+  function segmentPath(){
+    const h=rad(step/2),g=GAP/2,c=CORNER;
+    const dO=Math.asin((c+g)/(OUT-c)),dI=Math.asin((c+g)/(IN+c));
+    const side=(dist,sign)=>{const a=sign*h,p=pt(dist,a);return [p[0]+sign*g*Math.sin(a),p[1]-sign*g*Math.cos(a)]};
+    const tO=(OUT-c)*Math.cos(dO),tI=(IN+c)*Math.cos(dI);
+    const f=p=>p[0].toFixed(2)+' '+p[1].toFixed(2);
+    return 'M'+f(side(tI,-1))+'L'+f(side(tO,-1))+
+      'A'+c+' '+c+' 0 0 1 '+f(pt(OUT,-h+dO))+'A'+OUT+' '+OUT+' 0 0 1 '+f(pt(OUT,h-dO))+
+      'A'+c+' '+c+' 0 0 1 '+f(side(tO,1))+'L'+f(side(tI,1))+
+      'A'+c+' '+c+' 0 0 1 '+f(pt(IN,h-dI))+'A'+IN+' '+IN+' 0 0 0 '+f(pt(IN,-h+dI))+
+      'A'+c+' '+c+' 0 0 1 '+f(side(tI,-1))+'Z';
+  }
+  // Ink or white, whichever reads better on the goal colour.
+  function isLight(hex){
+    const [r,g,b]=[1,3,5].map(i=>{const v=parseInt(hex.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});
+    return .2126*r+.7152*g+.0722*b>.27;
+  }
+  const d=segmentPath();
+  const segs=goals.map((g,i)=>{
+    const el=document.createElementNS(NS,'g'),path=document.createElementNS(NS,'path'),label=document.createElementNS(NS,'text');
+    el.setAttribute('class','seg'+(isLight(g[2])?' dark-text':''));el.setAttribute('role','button');el.setAttribute('aria-label','Goal '+(i+1)+': '+g[0]);el.dataset.i=i;
+    path.setAttribute('d',d);path.setAttribute('fill',g[2]);label.textContent=i+1;
+    el.append(path,label);$('segments').append(el);
+    el.addEventListener('keydown',e=>{
+      const move={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+      if(move){e.preventDefault();select(selected+move);segs[selected].el.focus()}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}
+    });
+    return {el,path,label};
+  });
+  let selected=0,rot=0,frame=0;
+  const home=()=>narrow.matches?90:180; // selected goal points at its description
+  function draw(){
+    segs.forEach((s,i)=>{
+      const a=i*step+rot;s.el.setAttribute('transform','rotate('+a+')');
+      s.label.setAttribute('transform','translate('+MID+' 0) rotate('+(-a)+')');
+    });
+  }
+  function turnTo(target,ms){
+    cancelAnimationFrame(frame);
+    if(still.matches||!ms){rot=target;draw();return}
+    const from=rot,t0=performance.now();
+    (function tick(t){const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-Math.pow(1-k,4);rot=from+(target-from)*e;draw();if(k<1)frame=requestAnimationFrame(tick)})(t0);
+  }
+  // Wrap a goal name into short lines so it fits inside the hub.
+  function hubName(name){
+    const lines=[''];name.split(' ').forEach(w=>{const l=lines[lines.length-1];if(l&&(l+' '+w).length>20)lines.push(w);else lines[lines.length-1]=l?l+' '+w:w});
+    const el=$('hubName');el.textContent='';
+    lines.forEach((l,i)=>{const t=document.createElementNS(NS,'tspan');t.setAttribute('x',0);t.setAttribute('dy',i?'1.2em':0);t.textContent=l;el.append(t)});
+    $('hubNum').setAttribute('y',8-(lines.length-1)*10);el.setAttribute('y',48-(lines.length-1)*10);
+  }
+  function select(i,turns=0,ms=650){
+    selected=(i+goals.length)%goals.length;const [title,text,colour]=goals[selected];
+    $('goalTitle').textContent=title;$('goalDescription').textContent=text;$('goalSwatch').style.background=colour;
+    $('hub').style.fill=colour;$('hubText').style.fill=isLight(colour)?'var(--ink)':'var(--white)';
+    $('hubNum').textContent=selected+1;hubName(title);
+    segs.forEach((s,j)=>{const on=j===selected;s.path.style.transform=on?'translateX(14px)':'';s.el.setAttribute('aria-pressed',on);s.el.setAttribute('tabindex',on?0:-1)});
+    let delta=((home()-selected*step-rot)%360+540)%360-180;
+    turnTo(rot+delta+turns*360,ms);
+  }
+  // Drag to turn; a press without movement selects the goal under the pointer.
+  let drag=null;
+  const angleAt=e=>{const r=wheel.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+  wheel.addEventListener('pointerdown',e=>{
+    if(e.button)return;cancelAnimationFrame(frame);
+    drag={a:angleAt(e),x:e.clientX,y:e.clientY,moved:false,seg:e.target.closest('.seg')};
+    wheel.setPointerCapture(e.pointerId);
+  });
+  wheel.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+    drag.moved=true;wheel.classList.add('dragging');
+    const a=angleAt(e);rot+=((a-drag.a)%360+540)%360-180;drag.a=a;draw();
+  });
+  function release(e){
+    if(!drag)return;const {moved,seg}=drag;drag=null;wheel.classList.remove('dragging');
+    if(moved)select(Math.round((home()-rot)/step)%goals.length+goals.length);
+    else select(seg&&e.type==='pointerup'?+seg.dataset.i:selected);
+  }
+  wheel.addEventListener('pointerup',release);wheel.addEventListener('pointercancel',release);
+  $('wheelPrev').onclick=()=>select(selected-1);
+  $('wheelNext').onclick=()=>select(selected+1);
+  $('wheelSpin').onclick=()=>select(selected+1+Math.floor(Math.random()*(goals.length-1)),1,1600);
+  narrow.addEventListener('change',()=>select(selected,0,0));
+  rot=home();select(0,0,0);
+})();
+</script>
+</body></html>
